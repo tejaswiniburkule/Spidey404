@@ -2,6 +2,21 @@ const express = require('express');
 const cors = require('cors');
 const sqlite = require('better-sqlite3');
 const path = require('path');
+const multer = require('multer');
+const fs = require('fs');
+
+// Ensure uploads directory exists
+const uploadsDir = path.join(__dirname, 'public', 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
+// Configure multer for file uploads
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => cb(null, uploadsDir),
+  filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname))
+});
+const upload = multer({ storage });
 
 const app = express();
 app.use(cors());
@@ -35,6 +50,14 @@ db.exec(`
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (post_id) REFERENCES posts(id)
   );
+
+  CREATE TABLE IF NOT EXISTS profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    handle TEXT NOT NULL,
+    bio TEXT,
+    avatar_url TEXT
+  );
 `);
 
 // Seed data if empty
@@ -66,6 +89,20 @@ if (countPosts === 0) {
     '@soham24',
     'https://api.dicebear.com/7.x/initials/svg?seed=SZ&backgroundColor=3b82f6',
     '2023-05-06T11:30:00Z'
+  );
+}
+
+const countProfiles = db.prepare('SELECT COUNT(*) as count FROM profiles').get().count;
+if (countProfiles === 0) {
+  const insertProfile = db.prepare(`
+    INSERT INTO profiles (name, handle, bio, avatar_url)
+    VALUES (?, ?, ?, ?)
+  `);
+  insertProfile.run(
+    'Tejaswini Burkule',
+    '@tejaswiniburkule',
+    'Web Developer | UI/UX Enthusiast | Building Spidey404 🕷️\\nPassionate about creating interactive and beautiful user experiences.',
+    'https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png'
   );
 }
 
@@ -124,6 +161,39 @@ app.post('/api/posts/:id/comments', (req, res) => {
     
     const newComment = db.prepare('SELECT * FROM comments WHERE id = ?').get(info.lastInsertRowid);
     res.status(201).json(newComment);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+// Profile Routes
+app.get('/api/profile', (req, res) => {
+  try {
+    const profile = db.prepare('SELECT * FROM profiles WHERE id = 1').get();
+    res.json(profile);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post('/api/profile', upload.single('avatar'), (req, res) => {
+  try {
+    const { name, handle, bio } = req.body;
+    let avatar_url = req.body.avatar_url; // Default to existing URL if no file
+
+    if (req.file) {
+      avatar_url = '/uploads/' + req.file.filename;
+    }
+
+    const stmt = db.prepare(`
+      UPDATE profiles 
+      SET name = ?, handle = ?, bio = ?, avatar_url = ?
+      WHERE id = 1
+    `);
+    stmt.run(name, handle, bio, avatar_url);
+
+    const updatedProfile = db.prepare('SELECT * FROM profiles WHERE id = 1').get();
+    res.json(updatedProfile);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

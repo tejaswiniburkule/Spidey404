@@ -3,6 +3,11 @@ const views = {
     <div class="w-full max-w-[800px] mx-auto h-full flex flex-col pt-8 overflow-y-auto no-scrollbar">
       <!-- Banner -->
       <div class="w-full h-48 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-t-3xl relative overflow-hidden">
+const views = {
+  profile: () => `
+    <div class="w-full max-w-[800px] mx-auto h-full flex flex-col pt-8 overflow-y-auto no-scrollbar">
+      <!-- Banner -->
+      <div class="w-full h-48 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-t-3xl relative overflow-hidden">
         <div class="absolute inset-0 bg-black/20"></div>
         <img src="https://i.pinimg.com/originals/a0/04/ea/a004eaa1f0744e8bc05973b1842e2b34.png" class="absolute -right-4 -top-8 h-48 opacity-80 pointer-events-none drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
       </div>
@@ -11,27 +16,27 @@ const views = {
       <div class="bg-[#111111] border border-[#1f1f22] border-t-0 rounded-b-3xl p-8 relative mb-8">
         <div class="absolute -top-16 left-8 p-1.5 bg-[#111111] rounded-full">
           <div class="w-28 h-28 rounded-full bg-purple-500 border-4 border-[#111111] flex items-center justify-center font-bold text-white text-4xl shadow-xl overflow-hidden relative">
-            T
-            <img src="https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png" class="absolute bottom-0 right-0 w-16 opacity-70" />
+            <img id="profile-avatar" src="" class="w-full h-full object-cover hidden" />
+            <span id="profile-initial"></span>
+            <img src="https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png" class="absolute bottom-0 right-0 w-16 opacity-70 pointer-events-none" />
           </div>
         </div>
         
         <div class="flex justify-end gap-3 mb-4">
-          <button class="bg-[#194047] hover:bg-[#205159] text-teal-300 px-5 py-2 rounded-xl text-sm font-semibold transition-colors border border-teal-500/30 shadow-[0_0_15px_rgba(45,212,191,0.2)]">Edit Profile</button>
+          <button onclick="openEditProfile()" class="bg-[#194047] hover:bg-[#205159] text-teal-300 px-5 py-2 rounded-xl text-sm font-semibold transition-colors border border-teal-500/30 shadow-[0_0_15px_rgba(45,212,191,0.2)]">Edit Profile</button>
           <button class="bg-[#1a1a1c] hover:bg-[#262626] text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors border border-gray-700"><i data-lucide="share" class="w-4 h-4"></i></button>
         </div>
         
         <div class="mt-2">
           <h1 class="text-3xl font-display font-bold text-white flex items-center gap-2">
-            Tejaswini Burkule
+            <span id="profile-name">Loading...</span>
             <i data-lucide="badge-check" class="w-6 h-6 text-blue-500 fill-blue-500/20"></i>
           </h1>
-          <p class="text-gray-400 font-medium">@tejaswiniburkule</p>
+          <p id="profile-handle" class="text-gray-400 font-medium">@loading</p>
         </div>
         
-        <p class="text-gray-300 mt-5 leading-relaxed max-w-2xl">
-          Web Developer | UI/UX Enthusiast | Building Spidey404 🕷️<br>
-          Passionate about creating interactive and beautiful user experiences.
+        <p id="profile-bio" class="text-gray-300 mt-5 leading-relaxed max-w-2xl whitespace-pre-wrap">
+          Loading bio...
         </p>
         
         <div class="flex items-center gap-6 mt-6 pt-6 border-t border-[#1f1f22]">
@@ -418,6 +423,10 @@ window.switchView = function(viewName) {
   if (window.lucide) {
     lucide.createIcons();
   }
+  
+  if (viewName === 'profile') {
+    loadProfileData();
+  }
 
   // Initialize map if navigating to maps view
   if (viewName === 'maps') {
@@ -482,5 +491,121 @@ window.switchView = function(viewName) {
       });
 
     }, 100);
+  }
+};
+
+let currentProfile = {};
+
+async function loadProfileData() {
+  try {
+    const res = await fetch('/api/profile');
+    if (!res.ok) throw new Error('Failed to fetch profile');
+    const profile = await res.json();
+    currentProfile = profile;
+    
+    document.getElementById('profile-name').textContent = profile.name;
+    document.getElementById('profile-handle').textContent = profile.handle;
+    document.getElementById('profile-bio').textContent = profile.bio;
+    
+    const avatarEl = document.getElementById('profile-avatar');
+    const initialEl = document.getElementById('profile-initial');
+    
+    if (profile.avatar_url) {
+      avatarEl.src = profile.avatar_url;
+      avatarEl.classList.remove('hidden');
+      initialEl.classList.add('hidden');
+    } else {
+      avatarEl.classList.add('hidden');
+      initialEl.classList.remove('hidden');
+      initialEl.textContent = profile.name ? profile.name[0].toUpperCase() : 'U';
+    }
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+window.openEditProfile = function() {
+  let modal = document.getElementById('edit-profile-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'edit-profile-modal';
+    modal.className = 'fixed inset-0 bg-black/60 backdrop-blur-sm z-[2000] flex items-center justify-center p-4';
+    modal.innerHTML = `
+      <div class="bg-[#18181b] border border-[#27272a] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl transform transition-all">
+        <div class="flex items-center justify-between p-5 border-b border-[#27272a]">
+          <h2 class="text-xl font-bold text-white font-display">Edit Profile</h2>
+          <button onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="text-gray-400 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        <form id="edit-profile-form" onsubmit="submitEditProfile(event)" class="p-5 flex flex-col gap-5">
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1.5">Profile Photo</label>
+            <input type="file" id="edit-avatar" name="avatar" accept="image/*" class="w-full text-sm text-gray-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-[#27272a] file:text-white hover:file:bg-[#3f3f46] file:transition-colors cursor-pointer bg-[#1f1f22] rounded-xl border border-[#27272a]" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1.5">Name</label>
+            <input type="text" id="edit-name" name="name" required class="w-full bg-[#1f1f22] text-white border border-[#27272a] rounded-xl px-4 py-2.5 outline-none focus:border-blue-500 transition-colors" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1.5">Handle</label>
+            <input type="text" id="edit-handle" name="handle" required class="w-full bg-[#1f1f22] text-white border border-[#27272a] rounded-xl px-4 py-2.5 outline-none focus:border-blue-500 transition-colors" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-400 mb-1.5">Bio</label>
+            <textarea id="edit-bio" name="bio" rows="3" class="w-full bg-[#1f1f22] text-white border border-[#27272a] rounded-xl px-4 py-2.5 outline-none focus:border-blue-500 transition-colors resize-none"></textarea>
+          </div>
+          <div class="mt-2 flex justify-end gap-3">
+            <button type="button" onclick="document.getElementById('edit-profile-modal').classList.add('hidden')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cancel</button>
+            <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-[0_0_15px_rgba(37,99,235,0.3)]">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    if (window.lucide) window.lucide.createIcons();
+  }
+  
+  // Populate form
+  document.getElementById('edit-name').value = currentProfile.name || '';
+  document.getElementById('edit-handle').value = currentProfile.handle || '';
+  document.getElementById('edit-bio').value = currentProfile.bio || '';
+  document.getElementById('edit-avatar').value = ''; // Reset file input
+  
+  modal.classList.remove('hidden');
+};
+
+window.submitEditProfile = async function(e) {
+  e.preventDefault();
+  
+  const form = document.getElementById('edit-profile-form');
+  const formData = new FormData(form);
+  
+  // Append current avatar_url so it doesn't overwrite if no new file is uploaded
+  formData.append('avatar_url', currentProfile.avatar_url || '');
+
+  try {
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Saving...';
+    btn.disabled = true;
+    
+    const res = await fetch('/api/profile', {
+      method: 'POST',
+      body: formData
+    });
+    
+    if (!res.ok) throw new Error('Update failed');
+    
+    document.getElementById('edit-profile-modal').classList.add('hidden');
+    await loadProfileData();
+    
+    btn.textContent = 'Save Changes';
+    btn.disabled = false;
+  } catch (err) {
+    console.error(err);
+    alert('Failed to save profile. Make sure the server is running!');
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Save Changes';
+    btn.disabled = false;
   }
 };
