@@ -3,11 +3,6 @@ const views = {
     <div class="w-full max-w-[800px] mx-auto h-full flex flex-col pt-8 overflow-y-auto no-scrollbar">
       <!-- Banner -->
       <div class="w-full h-48 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-t-3xl relative overflow-hidden">
-const views = {
-  profile: () => `
-    <div class="w-full max-w-[800px] mx-auto h-full flex flex-col pt-8 overflow-y-auto no-scrollbar">
-      <!-- Banner -->
-      <div class="w-full h-48 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-t-3xl relative overflow-hidden">
         <div class="absolute inset-0 bg-black/20"></div>
         <img src="https://i.pinimg.com/originals/a0/04/ea/a004eaa1f0744e8bc05973b1842e2b34.png" class="absolute -right-4 -top-8 h-48 opacity-80 pointer-events-none drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
       </div>
@@ -609,3 +604,114 @@ window.submitEditProfile = async function(e) {
     btn.disabled = false;
   }
 };
+
+window.fetchPosts = async function() {
+  try {
+    const res = await fetch('/api/posts');
+    if (!res.ok) throw new Error('Failed to fetch posts');
+    const posts = await res.json();
+    
+    const container = document.getElementById('feed-container');
+    if (!container) return;
+    
+    if (posts.length === 0) {
+      container.innerHTML = '<p class="text-gray-500 text-center py-10">No posts yet. Be the first!</p>';
+      return;
+    }
+    
+    container.innerHTML = posts.map(post => `
+      <div class="bg-[#111111] rounded-2xl p-5 border border-[#1f1f22]">
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold text-white shrink-0 overflow-hidden">
+            ${post.author_avatar && post.author_avatar.startsWith('http') ? `<img src="${post.author_avatar}" class="w-full h-full object-cover">` : (post.author_name ? post.author_name[0].toUpperCase() : 'U')}
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-white font-bold text-sm">${post.author_name}</span>
+              <span class="text-gray-500 text-xs">${post.author_handle}</span>
+              <span class="text-gray-600 text-xs ml-auto">${new Date(post.created_at).toLocaleString()}</span>
+            </div>
+            <p class="text-gray-300 text-sm leading-relaxed whitespace-pre-wrap">${post.content}</p>
+            ${post.attachment_url ? `<a href="${post.attachment_url}" target="_blank" class="text-blue-500 text-sm mt-2 block break-all hover:underline">${post.attachment_url}</a>` : ''}
+            
+            <div class="flex items-center gap-6 mt-4 text-gray-500">
+              <button class="flex items-center gap-1.5 hover:text-white transition-colors text-xs"><i data-lucide="message-square" class="w-4 h-4"></i> ${post.comments ? post.comments.length : 0}</button>
+              <button class="flex items-center gap-1.5 hover:text-red-500 transition-colors text-xs"><i data-lucide="heart" class="w-4 h-4"></i> Like</button>
+              <button class="flex items-center gap-1.5 hover:text-blue-500 transition-colors text-xs"><i data-lucide="share" class="w-4 h-4"></i> Share</button>
+            </div>
+            
+            <!-- Comments Section -->
+            ${post.comments && post.comments.length > 0 ? `
+              <div class="mt-4 pt-4 border-t border-[#1f1f22] flex flex-col gap-3">
+                ${post.comments.map(comment => `
+                  <div class="flex gap-3">
+                    <div class="w-6 h-6 rounded-full bg-gray-600 flex items-center justify-center font-bold text-white text-[10px] shrink-0 overflow-hidden">
+                      ${comment.author_avatar && comment.author_avatar.startsWith('http') ? `<img src="${comment.author_avatar}" class="w-full h-full object-cover">` : (comment.author_name ? comment.author_name[0].toUpperCase() : 'U')}
+                    </div>
+                    <div class="flex-1">
+                      <div class="bg-[#1a1a1c] p-3 rounded-2xl rounded-tl-none">
+                        <div class="flex items-center gap-2 mb-1">
+                          <span class="text-white font-bold text-[13px]">${comment.author_name}</span>
+                          <span class="text-gray-500 text-[11px]">${comment.author_handle}</span>
+                        </div>
+                        <p class="text-gray-300 text-[13px]">${comment.content}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+    
+    if (window.lucide) window.lucide.createIcons();
+    
+  } catch (err) {
+    console.error(err);
+  }
+};
+
+window.createPost = async function() {
+  const contentInput = document.getElementById('post-content');
+  const content = contentInput.value.trim();
+  
+  if (!content) return;
+  
+  try {
+    const btn = event.currentTarget;
+    const origText = btn.innerHTML;
+    btn.textContent = 'Posting...';
+    btn.disabled = true;
+    
+    const res = await fetch('/api/posts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: content })
+    });
+    
+    if (!res.ok) throw new Error('Failed to post');
+    
+    contentInput.value = '';
+    btn.innerHTML = origText;
+    btn.disabled = false;
+    
+    // Refresh posts
+    await fetchPosts();
+    
+  } catch (err) {
+    console.error(err);
+    alert('Failed to create post. Is the server running?');
+    const btn = event.currentTarget;
+    btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Post';
+    btn.disabled = false;
+  }
+};
+
+// Initial load for home view
+setTimeout(() => {
+  if (document.getElementById('feed-container')) {
+    fetchPosts();
+  }
+}, 500);
