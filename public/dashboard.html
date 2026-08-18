@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Cohort</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Urbanist:wght@500;700;800;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter Tight"', 'sans-serif'],
+            display: ['"Urbanist"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="antialiased h-screen flex bg-[#0a0a0c] text-white overflow-hidden m-0 dark">
+  
+  <!-- Left Sidebar -->
+  <aside class="w-[280px] h-full bg-[#0a0a0c] border-r border-[#1f1f22] flex flex-col pt-8 pb-6 px-6 relative shrink-0">
+    <div class="flex items-center gap-3 mb-10 px-2 cursor-pointer">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="14" stroke="url(#paint0_linear)" stroke-width="2.5" />
+        <ellipse cx="18" cy="18" rx="6" ry="14" stroke="url(#paint1_linear)" stroke-width="2.5" />
+        <ellipse cx="18" cy="18" rx="6" ry="14" transform="rotate(60 18 18)" stroke="url(#paint2_linear)" stroke-width="2.5" />
+        <ellipse cx="18" cy="18" rx="6" ry="14" transform="rotate(-60 18 18)" stroke="url(#paint3_linear)" stroke-width="2.5" />
+        <defs>
+          <linearGradient id="paint0_linear" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#3b82f6" />
+            <stop offset="1" stop-color="#22c55e" />
+          </linearGradient>
+          <linearGradient id="paint1_linear" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#a855f7" />
+            <stop offset="1" stop-color="#ec4899" />
+          </linearGradient>
+          <linearGradient id="paint2_linear" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ef4444" />
+            <stop offset="1" stop-color="#eab308" />
+          </linearGradient>
+          <linearGradient id="paint3_linear" x1="18" y1="4" x2="18" y2="32" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#06b6d4" />
+            <stop offset="1" stop-color="#3b82f6" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="text-[22px] font-display font-bold tracking-wide text-white">cohort</span>
+    </div>
+
+    <nav class="flex-1 flex flex-col gap-1.5 overflow-y-auto no-scrollbar relative">
+      <a href="#" onclick="switchView('home')" data-view="home" class="flex items-center gap-4 px-4 py-3.5 bg-[#37b9a5] text-white rounded-2xl font-bold text-[17px] transition-all">
+        <i data-lucide="home" class="w-6 h-6 stroke-[2.5]"></i> Home
+      </a>
+      <a href="#" onclick="switchView('communities')" data-view="communities" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] relative group transition-all">
+        <div class="relative">
+          <i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i>
+          <span class="absolute -top-1.5 -left-2.5 bg-[#ff4a4a] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-[#0a0a0c]">99+</span>
+        </div>
+        Communities
+      </a>
+      <a href="#" onclick="switchView('network')" data-view="network" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="handshake" class="w-6 h-6 stroke-[2.5]"></i> Network
+      </a>
+      <a href="#" onclick="switchView('connect')" data-view="connect" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="messages-square" class="w-6 h-6 stroke-[2.5]"></i> Connect
+      </a>
+      <a href="#" onclick="switchView('xd')" data-view="xd" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="zap" class="w-6 h-6 stroke-[2.5]"></i> XD
+      </a>
+      <a href="#" onclick="switchView('maps')" data-view="maps" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="map-pin" class="w-6 h-6 stroke-[2.5]"></i> Map
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="calendar" class="w-6 h-6 stroke-[2.5]"></i> Calendar
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="gamepad-2" class="w-6 h-6 stroke-[2.5]"></i> Arcade
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] mt-4 group transition-all">
+        <i data-lucide="bell" class="w-6 h-6 stroke-[2.5]"></i> HeadsUp
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] group transition-all">
+        <i data-lucide="message-square" class="w-6 h-6 stroke-[2.5]"></i> Contact Us
+      </a>
+      <a href="#" class="flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] mt-4 group transition-all">
+        <i data-lucide="user" class="w-6 h-6 stroke-[2.5]"></i> Profile
+      </a>
+
+      <!-- Spiderman Crouching Easter Egg -->
+      <img src="https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png" alt="Spiderman Crouching" class="absolute top-[55%] right-2 w-[100px] object-contain drop-shadow-[0_0_15px_rgba(255,0,0,0.3)] pointer-events-none" />
+    </nav>
+
+    <!-- Theme Toggle -->
+    <button onclick="toggleTheme()" class="flex items-center gap-3 text-gray-500 hover:text-white mt-auto mb-6 px-4">
+      <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+      <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+      <span class="text-sm font-semibold dark:hidden">Dark mode</span>
+      <span class="text-sm font-semibold hidden dark:block">Light mode</span>
+    </button>
+
+    <!-- Bottom Spiderman Logo -->
+    <div class="mt-8 flex justify-center items-center opacity-80 pointer-events-none">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Spider-Man_wordmark.svg" alt="SPIDER-MAN" class="h-6 filter drop-shadow-[0_0_8px_rgba(255,0,0,0.5)] sepia-[1] hue-rotate-[300deg] saturate-[5000%]" />
+    </div>
+  </aside>
+
+  <!-- Dynamic Main Column -->
+  <main id="main-content" class="flex-1 bg-[#050505] dark:bg-[#050505] bg-white flex flex-col relative overflow-hidden" style="background-image: url('data:image/svg+xml,%3Csvg width=\'100\' height=\'100\' viewBox=\'0 0 100 100\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M10 10h10v10H10zM30 30h10v10H30zM50 10h10v10H50zM70 30h10v10H70zM10 50h10v10H10zM30 70h10v10H30zM50 50h10v10H50zM70 70h10v10H70z\' fill=\'%23ffffff\' fill-opacity=\'0.02\' fill-rule=\'evenodd\'/%3E%3Ccircle cx=\'25\' cy=\'25\' r=\'5\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\' fill=\'none\'/%3E%3Ccircle cx=\'65\' cy=\'65\' r=\'5\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\' fill=\'none\'/%3E%3Cpath d=\'M80 15l10 10M90 15l-10 10\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\'/%3E%3Cpath d=\'M40 85l10 10M50 85l-10 10\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\'/%3E%3Cpath d=\'M15 85l5-10 5 10z\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\' fill=\'none\'/%3E%3Cpath d=\'M85 45l5-10 5 10z\' stroke=\'%23ffffff\' stroke-width=\'1\' stroke-opacity=\'0.03\' fill=\'none\'/%3E%3C/svg%3E');">
+    <!-- View content is injected here by JS -->
+  </main>
+
+  <!-- Right Sidebar Column -->
+  <aside class="w-[320px] bg-[#0a0a0c] border-l border-[#1f1f22] p-6 flex flex-col shrink-0">
+    
+    <!-- Search Bar -->
+    <div class="relative mb-10">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+      <input type="text" placeholder="Search cohort..." class="w-full bg-[#1a1a1c] text-white text-sm rounded-xl py-3 pl-10 pr-12 outline-none border border-transparent focus:border-gray-700 relative z-10">
+      <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 bg-[#262626] px-1.5 py-0.5 rounded text-[10px] text-gray-400 font-medium z-10">
+        <i data-lucide="command" class="w-3 h-3"></i>K
+      </div>
+      <!-- Peeking Spiderman on Search -->
+      <img src="https://media1.tenor.com/m/Z6oT3B9ZpEMAAAAC/spiderman.gif" alt="Spidey" class="absolute -right-8 -top-8 w-16 h-16 object-contain z-20 pointer-events-none drop-shadow-[0_0_8px_rgba(255,0,0,0.5)]" />
+    </div>
+
+    <div class="flex flex-col gap-8 overflow-y-auto no-scrollbar">
+      <!-- Communities -->
+      <div>
+        <h3 class="text-[11px] font-bold text-gray-500 tracking-wider mb-4 flex items-center justify-between">
+          C/COMMUNITIES <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </h3>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 text-black p-1"><i data-lucide="book-open" class="w-3 h-3"></i></div>
+            <span class="text-[13px] text-gray-300 font-semibold truncate group-hover:text-white">Higher Studies Club for UPSC / MPSC -...</span>
+          </div>
+          <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 text-[#ea4335] p-1"><i data-lucide="code" class="w-3 h-3"></i></div>
+            <span class="text-[13px] text-gray-300 font-semibold truncate group-hover:text-white">Google Developer Groups PCCOE</span>
+          </div>
+          <div class="flex items-center gap-3 cursor-pointer group">
+            <div class="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 text-black p-1"><i data-lucide="graduation-cap" class="w-3 h-3"></i></div>
+            <span class="text-[13px] text-gray-300 font-semibold truncate group-hover:text-white">Higher Studies Club for CAT / GMAT -...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friends -->
+      <div>
+        <h3 class="text-[11px] font-bold text-gray-500 tracking-wider mb-4 border-t border-[#1f1f22] pt-6">C/FRIENDS</h3>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-purple-600 flex items-center justify-center text-xs font-bold shrink-0">C</div>
+            <div class="flex flex-col">
+              <span class="text-[13px] text-white font-semibold leading-none">C157_ Shravan Kolhe</span>
+              <span class="text-[11px] text-gray-500">@shravan24</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center text-xs font-bold shrink-0">F</div>
+            <div class="flex flex-col">
+              <span class="text-[13px] text-white font-semibold leading-none">FELINA MATHEW</span>
+              <span class="text-[11px] text-gray-500">@felina22</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold shrink-0">A</div>
+            <div class="flex flex-col">
+              <span class="text-[13px] text-white font-semibold leading-none">Arnav Telangi</span>
+              <span class="text-[11px] text-gray-500">@arnav24</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connect -->
+      <div>
+        <h3 class="text-[11px] font-bold text-gray-500 tracking-wider mb-4 border-t border-[#1f1f22] pt-6 flex items-center justify-between">
+          C/CONNECT <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </h3>
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col">
+            <span class="text-[13px] text-white font-semibold leading-none">C157_ Shravan Kolhe</span>
+            <span class="text-[11px] text-gray-500">@shravan24</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[13px] text-white font-semibold leading-none">FELINA MATHEW</span>
+            <span class="text-[11px] text-gray-500">@felina22</span>
+          </div>
+          <div class="flex flex-col relative">
+            <span class="text-[13px] text-white font-semibold leading-none">Arnav Telangi</span>
+            <span class="text-[11px] text-gray-500">@arnav24</span>
+            <!-- Crouching Spiderman Connect -->
+            <img src="https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png" class="absolute -right-12 -bottom-2 w-10 object-contain drop-shadow-[0_0_8px_rgba(255,0,0,0.5)] pointer-events-none" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Floating Chat Icon -->
+  <div class="fixed bottom-6 right-6 w-12 h-12 bg-[#1a1a1c] border-2 border-purple-500/50 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.4)] flex items-center justify-center cursor-pointer hover:bg-[#262626] transition-colors z-50">
+    <img src="https://cdn.iconscout.com/icon/free/png-256/free-twitch-logo-icon-download-in-svg-png-gif-file-formats--social-media-branding-company-brand-vol-5-pack-logos-icons-2673752.png?f=webp&w=256" class="w-6 h-6 object-contain opacity-80" />
+  </div>
+  
+  <!-- Right Edge Peeking Spiderman Head -->
+  <img src="https://i.pinimg.com/originals/8a/0a/60/8a0a60ff94b4cf53503f7e1b5ccf5d54.png" alt="Spidey Head" class="fixed top-1/3 -right-4 w-16 object-contain pointer-events-none z-50 drop-shadow-[0_0_15px_rgba(255,0,0,0.4)]" />
+
+  <!-- App Views Logic -->
+  <script src="/js/app.js"></script>
+
+  <script>
+    // These functions were extracted from the previous implementation
+    // and must be defined globally for the home view templates.
+    async function fetchPosts() {
+      try {
+        const response = await fetch('/api/posts');
+        const posts = await response.json();
+        const container = document.getElementById('feed-container');
+        if(!container) return; // Ignore if not on home view
+        container.innerHTML = '';
+
+        posts.forEach(post => {
+          const date = new Date(post.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          let attachmentHTML = '';
+          
+          if (post.attachment_url) {
+            attachmentHTML = \`
+              <div class="mt-3 bg-[#1a1a1c] border border-[#27272a] rounded-xl p-3 flex items-center gap-3 cursor-pointer hover:bg-[#262626] transition-colors">
+                <div class="w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center text-blue-400 shrink-0">
+                  <i data-lucide="external-link" class="w-5 h-5"></i>
+                </div>
+                <div class="flex flex-col overflow-hidden">
+                  <span class="text-[13px] font-semibold text-blue-400 truncate">\${post.attachment_url}</span>
+                  <span class="text-[11px] text-gray-500">drive.google.com</span>
+                </div>
+              </div>
+            \`;
+          }
+
+          let commentsHTML = '';
+          if (post.comments && post.comments.length > 0) {
+            const comment = post.comments[0];
+            const cDate = new Date(comment.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+            commentsHTML = \`
+              <div class="mt-4 border-l-2 border-[#1f1f22] pl-4 ml-4">
+                <div class="flex items-start gap-3">
+                  <img src="\${comment.author_avatar}" class="w-8 h-8 rounded-full bg-gray-800 shrink-0" />
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="text-[13px] font-bold text-white uppercase">\${comment.author_name}</span>
+                      <span class="text-[12px] text-gray-500">\${comment.author_handle}</span>
+                    </div>
+                    <p class="text-[14px] text-gray-300 mt-0.5">\${comment.content}</p>
+                    <span class="text-[10px] text-gray-600 mt-1">\${cDate}</span>
+                  </div>
+                </div>
+              </div>
+            \`;
+          }
+
+          const postHTML = \`
+            <div class="bg-[#111111] rounded-2xl p-5 border border-[#1f1f22]">
+              <div class="flex items-start gap-3">
+                <img src="\${post.author_avatar}" class="w-10 h-10 rounded-full bg-gray-800 shrink-0" />
+                <div class="flex flex-col w-full">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[14px] font-bold text-white">\${post.author_name}</span>
+                    <span class="text-[13px] text-gray-500">\${post.author_handle} &middot; \${date}</span>
+                  </div>
+                  <p class="text-[15px] text-gray-300 mt-2 whitespace-pre-line">\${post.content}</p>
+                  
+                  \${attachmentHTML}
+                  
+                  <div class="flex items-center gap-4 mt-4">
+                    <button class="flex items-center gap-1.5 text-blue-400 bg-[#1e293b] px-3 py-1.5 rounded-full text-[12px] font-semibold border border-blue-500/30 hover:bg-[#334155] transition-colors">
+                      <i data-lucide="message-square" class="w-3.5 h-3.5"></i> 1 Reply
+                    </button>
+                    <div class="flex-1"></div>
+                    <button onclick="toggleLike(this)" class="flex items-center gap-1.5 text-gray-500 hover:text-pink-500 transition-colors group">
+                      <i data-lucide="heart" class="w-4 h-4 group-[.liked]:fill-pink-500 group-[.liked]:text-pink-500 group-[.liked]:animate-bounce"></i>
+                      <span class="text-xs group-[.liked]:text-pink-500 font-semibold counter">5</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              ${commentsHTML}
+              <div class="mt-4 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center font-bold text-white text-xs shrink-0">T</div>
+                <div class="flex-1 relative">
+                  <input type="text" id="reply-input-${post.id}" placeholder="Write a reply... Type @ to tag someone" class="w-full bg-[#1a1a1c] border border-[#27272a] rounded-full py-2 pl-4 pr-12 text-sm text-white placeholder-gray-500 outline-none focus:border-gray-500 transition-colors" onkeypress="handleReply(event, ${post.id})" />
+                  <button onclick="submitReply(${post.id})" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 bg-[#2a7b88] hover:bg-[#3498a5] text-white rounded-full flex items-center justify-center transition-colors">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          container.insertAdjacentHTML('beforeend', postHTML);
+        });
+        
+        lucide.createIcons();
+      } catch (error) {
+        console.error('Failed to fetch posts:', error);
+      }
+    }
+
+    async function createPost() {
+      const contentInput = document.getElementById('post-content');
+      const content = contentInput.value.trim();
+      if (!content) return;
+
+      try {
+        await fetch('/api/posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content, attachment_url: null })
+        });
+        contentInput.value = '';
+        fetchPosts();
+      } catch (error) {
+        console.error('Failed to post:', error);
+      }
+    }
+
+    async function submitReply(postId) {
+      const input = document.getElementById(\`reply-input-\${postId}\`);
+      const content = input.value.trim();
+      if (!content) return;
+
+      try {
+        await fetch(\`/api/posts/\${postId}/comments\`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content })
+        });
+        input.value = '';
+        fetchPosts();
+      } catch (error) {
+        console.error('Failed to reply:', error);
+      }
+    }
+
+    function handleReply(event, postId) {
+      if (event.key === 'Enter') {
+        submitReply(postId);
+      }
+    }
+
+    // Like button interactivity
+    window.toggleLike = function(btn) {
+      btn.classList.toggle('liked');
+      const counter = btn.querySelector('.counter');
+      let count = parseInt(counter.innerText);
+      if (btn.classList.contains('liked')) {
+        counter.innerText = count + 1;
+      } else {
+        counter.innerText = count - 1;
+      }
+    };
+
+    // Theme logic
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    
+    // Check saved theme or system preference on load
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Initialize SPA
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      switchView('home'); // Load default view
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+const views = {
+  home: () => `
+    <div class="w-full max-w-[700px] mx-auto h-full flex flex-col pt-8">
+      <div class="px-4 mb-6 flex items-center gap-3 relative">
+        <h1 class="text-2xl font-bold font-display text-white">c/home</h1>
+        <img src="https://i.pinimg.com/originals/a0/04/ea/a004eaa1f0744e8bc05973b1842e2b34.png" class="absolute -left-10 top-0 h-16 pointer-events-none drop-shadow-[0_0_8px_rgba(255,0,0,0.5)]" />
+      </div>
+      <div class="bg-[#111111] rounded-2xl p-5 mb-8 border border-[#1f1f22]">
+        <div class="flex gap-4">
+          <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center font-bold text-white shrink-0">T</div>
+          <div class="flex-1">
+            <textarea id="post-content" rows="2" class="w-full bg-transparent text-white placeholder-gray-500 resize-none outline-none text-sm" placeholder="What's on your mind? Type @ to tag users or communities"></textarea>
+          </div>
+        </div>
+        <div class="flex items-center justify-between mt-4">
+          <button class="flex items-center gap-2 text-gray-400 hover:text-white text-sm font-medium">
+            <i data-lucide="paperclip" class="w-4 h-4"></i> Attach
+          </button>
+          <div class="flex items-center gap-4">
+            <button class="text-gray-400 hover:text-white text-sm font-medium">Cancel</button>
+            <button onclick="createPost()" class="bg-[#2a7b88] hover:bg-[#3498a5] text-white px-5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition-colors">
+              <i data-lucide="send" class="w-4 h-4"></i> Post
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="feed-container" class="flex flex-col gap-6 overflow-y-auto pb-20 no-scrollbar"></div>
+    </div>
+  `,
+  communities: () => `
+    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h1 class="text-2xl font-bold font-display text-white">c/communities</h1>
+          <p class="text-gray-500 text-sm mt-1">Join discussions and connect with your peers.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-gray-400 text-sm"><i data-lucide="sliders-horizontal" class="w-4 h-4 inline"></i> Department:</span>
+          <select class="bg-[#111] text-white border border-[#222] rounded-lg px-4 py-2 text-sm outline-none">
+            <option>All Departments</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-white">Student Development and Welfare (SDW)</h2>
+        <button class="flex items-center gap-2 text-white bg-[#111] border border-[#222] hover:bg-[#222] px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+          <i data-lucide="bell-ring" class="w-4 h-4"></i> Subscribe All
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 pb-20">
+        <!-- Card 1 -->
+        <div class="bg-[#111] rounded-2xl border border-[#222] overflow-hidden flex flex-col relative group cursor-pointer hover:border-gray-500 transition-colors">
+          <div class="h-32 bg-gray-800 relative">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all" />
+            <div class="absolute top-4 right-4 w-8 h-8 bg-black/50 backdrop-blur rounded-full flex items-center justify-center text-white"><i data-lucide="bell" class="w-4 h-4"></i></div>
+            <div class="absolute -bottom-6 left-6 w-12 h-12 bg-white rounded-full p-1 border-4 border-[#111] flex items-center justify-center">
+              <i data-lucide="cpu" class="text-black w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="pt-8 p-6 flex flex-col">
+            <h3 class="text-white font-bold text-[15px]">Institution's Innovation Council - PCCOE</h3>
+            <span class="text-gray-500 text-[12px] mb-2">@iicpccoe</span>
+            <p class="text-gray-400 text-[13px] leading-relaxed line-clamp-2">Institution's Innovation Council at PCCOE fostering innovation, entrepreneurship and creative thinking.</p>
+            <div class="mt-4 flex items-center gap-2 text-gray-500 text-[12px]">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i> 6 members
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="bg-[#111] rounded-2xl border border-[#222] overflow-hidden flex flex-col relative group cursor-pointer hover:border-gray-500 transition-colors">
+          <div class="h-32 bg-gray-800 relative">
+            <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all" />
+            <div class="absolute top-4 right-4 w-8 h-8 bg-black/50 backdrop-blur rounded-full flex items-center justify-center text-white"><i data-lucide="bell" class="w-4 h-4"></i></div>
+            <div class="absolute -bottom-6 left-6 w-12 h-12 bg-white rounded-full p-1 border-4 border-[#111] flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="text-green-500 w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="pt-8 p-6 flex flex-col">
+            <h3 class="text-white font-bold text-[15px]">Institutional Social Responsibility - PCCOE</h3>
+            <span class="text-gray-500 text-[12px] mb-2">@isrpccoe</span>
+            <p class="text-gray-400 text-[13px] leading-relaxed line-clamp-2">Institutional Social Responsibility community at PCCOE promoting social welfare activities.</p>
+            <div class="mt-4 flex items-center gap-2 text-gray-500 text-[12px]">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i> 1 members
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 3 -->
+        <div class="bg-[#111] rounded-2xl border border-[#222] overflow-hidden flex flex-col relative group cursor-pointer hover:border-gray-500 transition-colors">
+          <div class="h-32 bg-gray-800 relative">
+            <img src="https://images.unsplash.com/photo-1523726491678-be7012224422?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all" />
+            <div class="absolute top-4 right-4 w-8 h-8 bg-black/50 backdrop-blur rounded-full flex items-center justify-center text-white"><i data-lucide="bell" class="w-4 h-4"></i></div>
+            <div class="absolute -bottom-6 left-6 w-12 h-12 bg-white rounded-full p-1 border-4 border-[#111] flex items-center justify-center">
+              <i data-lucide="globe-2" class="text-blue-500 w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="pt-8 p-6 flex flex-col">
+            <h3 class="text-white font-bold text-[15px]">International Relations Cell - PCCOE</h3>
+            <span class="text-gray-500 text-[12px] mb-2">@ircpccoe</span>
+            <p class="text-gray-400 text-[13px] leading-relaxed line-clamp-2">Institutional Research Cell community encouraging research culture and global outreach.</p>
+            <div class="mt-4 flex items-center gap-2 text-gray-500 text-[12px]">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i> 0 members
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-[#111] rounded-2xl border border-[#222] overflow-hidden flex flex-col relative group cursor-pointer hover:border-gray-500 transition-colors">
+          <div class="h-32 bg-gray-800 relative">
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:mix-blend-normal transition-all" />
+            <div class="absolute top-4 right-4 w-8 h-8 bg-black/50 backdrop-blur rounded-full flex items-center justify-center text-white"><i data-lucide="bell" class="w-4 h-4"></i></div>
+            <div class="absolute -bottom-6 left-6 w-12 h-12 bg-white rounded-full p-1 border-4 border-[#111] flex items-center justify-center">
+              <i data-lucide="sun" class="text-red-500 w-6 h-6"></i>
+            </div>
+          </div>
+          <div class="pt-8 p-6 flex flex-col">
+            <h3 class="text-white font-bold text-[15px]">National Service Scheme - PCCOE</h3>
+            <span class="text-gray-500 text-[12px] mb-2">@nsspccoe</span>
+            <p class="text-gray-400 text-[13px] leading-relaxed line-clamp-2">National Service Scheme (NSS) community at PCCOE encouraging youth volunteering.</p>
+            <div class="mt-4 flex items-center gap-2 text-gray-500 text-[12px]">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i> 1 members
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  connect: () => `
+    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-hidden">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold font-display text-white">c/connect</h1>
+        <p class="text-gray-500 text-sm mt-1">Encrypted chats for cohort users.</p>
+      </div>
+      <div class="flex-1 flex gap-6 pb-6 overflow-hidden">
+        
+        <!-- Left Pane: Users list -->
+        <div class="w-[300px] h-full bg-[#111] rounded-2xl border border-[#222] flex flex-col overflow-hidden shrink-0">
+          <div class="p-4 border-b border-[#222]">
+            <div class="relative">
+              <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i>
+              <input type="text" placeholder="Search" class="w-full bg-[#1a1a1c] text-white text-sm rounded-xl py-2 pl-9 pr-4 outline-none border border-[#222] focus:border-gray-500">
+            </div>
+          </div>
+          <div class="flex-1 overflow-y-auto no-scrollbar p-4 flex flex-col gap-6">
+            <div>
+              <h4 class="text-[10px] font-bold text-gray-600 tracking-wider mb-3">RECENTS</h4>
+              <span class="text-sm text-gray-500 italic">No users</span>
+            </div>
+            <div>
+              <h4 class="text-[10px] font-bold text-gray-600 tracking-wider mb-3">FOLLOWERS</h4>
+              <span class="text-sm text-gray-500 italic">No users</span>
+            </div>
+            <div>
+              <h4 class="text-[10px] font-bold text-gray-600 tracking-wider mb-3">MEMBERS</h4>
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center gap-3 cursor-pointer hover:bg-[#1a1a1c] p-2 -mx-2 rounded-xl transition-colors">
+                  <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center font-bold">_</div>
+                  <div class="flex flex-col">
+                    <span class="text-[14px] text-white font-semibold">004_Aaryan_Bhujang</span>
+                    <span class="text-[12px] text-gray-500">@aaryan23</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 cursor-pointer hover:bg-[#1a1a1c] p-2 -mx-2 rounded-xl transition-colors">
+                  <div class="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center font-bold">D</div>
+                  <div class="flex flex-col">
+                    <span class="text-[14px] text-white font-semibold">005_nisha Devatwal</span>
+                    <span class="text-[12px] text-gray-500">@nisha24</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 cursor-pointer hover:bg-[#1a1a1c] p-2 -mx-2 rounded-xl transition-colors">
+                  <div class="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center font-bold">_</div>
+                  <div class="flex flex-col">
+                    <span class="text-[14px] text-white font-semibold">005_Rudraksh_Charhate</span>
+                    <span class="text-[12px] text-gray-500">@rudraksh23</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 cursor-pointer hover:bg-[#1a1a1c] p-2 -mx-2 rounded-xl transition-colors">
+                  <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center font-bold">_</div>
+                  <div class="flex flex-col">
+                    <span class="text-[14px] text-white font-semibold">007_Aboli Jadhav</span>
+                    <span class="text-[12px] text-gray-500">@aboli25</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pane: Chat window empty state -->
+        <div class="flex-1 h-full bg-[#111] rounded-2xl border border-[#222] flex flex-col items-center justify-center text-center p-8">
+          <div class="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-500 mb-4">
+            <i data-lucide="shield-check" class="w-8 h-8"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white mb-2">Start a secure conversation</h2>
+          <p class="text-gray-500 text-[14px] max-w-sm">Pick any cohort user from the left to open an encrypted chat. Messages auto-disappear 30 seconds after read.</p>
+        </div>
+
+      </div>
+    </div>
+  `,
+  xd: () => `
+    <div class="w-full h-full flex flex-col items-center pt-16 px-8 overflow-y-auto no-scrollbar pb-20">
+      <div class="flex flex-col items-center text-center mb-10">
+        <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mb-4">
+          <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+        </div>
+        <h1 class="text-2xl font-bold font-display text-white mb-2">cohort/XD</h1>
+        <p class="text-gray-500 text-[15px]">Pick your vibe. We'll curate your feed.</p>
+      </div>
+
+      <div class="grid grid-cols-5 gap-4 max-w-3xl w-full mb-10" id="xd-grid">
+        ${[
+          {icon: 'smile', text: 'Memes', color: 'text-orange-500'},
+          {icon: 'microscope', text: 'Science', color: 'text-purple-400'},
+          {icon: 'cpu', text: 'Tech', color: 'text-blue-500'},
+          {icon: 'graduation-cap', text: 'Education', color: 'text-green-500'},
+          {icon: 'rocket', text: 'Startups', color: 'text-pink-500'},
+          {icon: 'code', text: 'Code', color: 'text-cyan-400'},
+          {icon: 'orbit', text: 'Space', color: 'text-indigo-400'},
+          {icon: 'building-2', text: 'Campus', color: 'text-yellow-500'},
+          {icon: 'activity', text: 'Fitness', color: 'text-red-500'},
+          {icon: 'palette', text: 'Art', color: 'text-fuchsia-500'},
+          {icon: 'film', text: 'Movies', color: 'text-teal-400'},
+          {icon: 'music', text: 'Music', color: 'text-rose-400'},
+          {icon: 'briefcase', text: 'Business', color: 'text-blue-400'},
+          {icon: 'brain', text: 'Psych', color: 'text-purple-500'},
+          {icon: 'newspaper', text: 'News', color: 'text-gray-300'},
+          {icon: 'lightbulb', text: 'Facts', color: 'text-yellow-400'}
+        ].map(item => `
+          <div class="xd-card bg-[#111] hover:bg-[#1a1a1c] border border-[#222] rounded-2xl aspect-square flex flex-col items-center justify-center gap-3 cursor-pointer transition-all duration-300" onclick="this.classList.toggle('border-blue-500'); this.classList.toggle('bg-blue-500/10')">
+            <i data-lucide="${item.icon}" class="w-6 h-6 ${item.color}"></i>
+            <span class="text-white text-[12px] font-medium">${item.text}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <button class="bg-[#1a1a1c] text-gray-400 px-8 py-3 rounded-full font-semibold border border-[#333] hover:text-white transition-colors">
+        Select at least one tag
+      </button>
+    </div>
+  `,
+  network: () => `
+    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-y-auto no-scrollbar pb-20">
+      <div class="mb-8">
+        <h1 class="text-2xl font-bold font-display text-white">c/network</h1>
+        <p class="text-gray-500 text-sm mt-1">Discover, connect, and build your campus network.</p>
+      </div>
+
+      <!-- Top Cards -->
+      <div class="grid grid-cols-4 gap-6 mb-12">
+        <div class="bg-[#111] rounded-2xl border border-[#222] p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-gray-500 transition-colors">
+          <i data-lucide="users" class="w-10 h-10 text-orange-400"></i>
+          <span class="text-white font-bold text-sm">Alumni Connect</span>
+        </div>
+        <div class="bg-[#111] rounded-2xl border border-[#222] p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-gray-500 transition-colors">
+          <i data-lucide="search" class="w-10 h-10 text-blue-400"></i>
+          <span class="text-white font-bold text-sm">Discover Students</span>
+        </div>
+        <div class="bg-[#111] rounded-2xl border border-[#222] p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-gray-500 transition-colors">
+          <i data-lucide="link" class="w-10 h-10 text-purple-400"></i>
+          <span class="text-white font-bold text-sm">Build Connections</span>
+        </div>
+        <div class="bg-[#111] rounded-2xl border border-[#222] p-6 flex flex-col items-center justify-center gap-4 cursor-pointer hover:border-gray-500 transition-colors">
+          <i data-lucide="user-square" class="w-10 h-10 text-gray-300"></i>
+          <span class="text-white font-bold text-sm">View Profiles</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-xl font-bold text-white">Students</h2>
+        <i data-lucide="search" class="w-4 h-4 text-gray-500 cursor-pointer hover:text-white"></i>
+      </div>
+
+      <!-- Avatars Grid -->
+      <div class="grid grid-cols-5 gap-y-10 gap-x-6">
+        ${[
+          {name: '@shravan24', color: 'bg-purple-600', letter: 'C'},
+          {name: '@felina22', color: 'bg-teal-500', letter: 'F'},
+          {name: '@arnav24', color: 'bg-blue-600', letter: 'A'},
+          {name: '@gaurav25', color: 'bg-cyan-500', letter: 'G'},
+          {name: '@rohada24', color: 'bg-emerald-500', letter: 'R'},
+          {name: '@soham24', color: 'bg-teal-600', letter: 'S'},
+          {name: '@neha25', color: 'bg-gray-700', letter: 'N'},
+          {name: '@rohit22', color: 'bg-blue-700', letter: 'R'},
+          {name: '@pratik24', color: 'bg-red-500', letter: 'P'}
+        ].map(student => `
+          <div class="flex flex-col items-center gap-3">
+            <div class="w-24 h-24 rounded-full ${student.color} flex items-center justify-center text-4xl font-bold text-white shadow-lg">
+              ${student.letter}
+            </div>
+            <span class="text-white text-[13px] font-semibold">${student.name}</span>
+            <button class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-5 py-1.5 rounded-full transition-colors w-24">Follow</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `,
+  maps: () => `
+    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-hidden">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold font-display text-white">c/maps</h1>
+        <p class="text-gray-500 text-sm mt-1">Interactive internal campus map for PCCOE.</p>
+      </div>
+      <div class="flex-1 bg-[#F5F1E1] rounded-2xl border border-[#222] relative overflow-hidden flex items-center justify-center p-10 mb-6">
+        
+        <!-- Interactive Node Map Graphic -->
+        <div class="relative w-full max-w-lg aspect-square">
+          <!-- Lines -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <line x1="50%" y1="50%" x2="20%" y2="70%" stroke="#a0a0a0" stroke-width="2" />
+            <line x1="50%" y1="50%" x2="40%" y2="30%" stroke="#a0a0a0" stroke-width="2" />
+            <line x1="50%" y1="50%" x2="70%" y2="40%" stroke="#a0a0a0" stroke-width="2" />
+            <line x1="50%" y1="50%" x2="50%" y2="80%" stroke="#a0a0a0" stroke-width="2" />
+            <line x1="40%" y1="30%" x2="30%" y2="20%" stroke="#a0a0a0" stroke-width="2" />
+          </svg>
+          
+          <!-- Nodes -->
+          <div class="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-green-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+          
+          <div class="absolute top-[70%] left-[20%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-blue-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+          
+          <div class="absolute top-[30%] left-[40%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-orange-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+
+          <div class="absolute top-[40%] left-[70%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-blue-600 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+
+          <div class="absolute top-[80%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-red-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+
+          <div class="absolute top-[20%] left-[30%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-purple-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
+            <div class="w-3 h-3 bg-white rounded-full"></div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  `
+};
+
+window.switchView = function(viewName) {
+  // Update sidebar active states
+  document.querySelectorAll('nav a').forEach(el => {
+    const isTarget = el.getAttribute('data-view') === viewName;
+    
+    if (isTarget) {
+      el.className = 'flex items-center gap-4 px-4 py-3.5 bg-[#37b9a5] text-white rounded-2xl font-bold text-[17px] relative transition-all';
+    } else {
+      el.className = 'flex items-center gap-4 px-4 py-3.5 text-[#71717a] hover:text-white rounded-2xl font-semibold text-[17px] relative transition-all group';
+    }
+    
+    // Preserve the notification badge on Communities if present
+    if (el.getAttribute('data-view') === 'communities' && !el.querySelector('.bg-\\[\\#ff4a4a\\]')) {
+      const iconWrap = el.querySelector('div.relative') || el;
+      if (iconWrap === el) {
+          el.innerHTML = \`<div class="relative"><i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i><span class="absolute -top-1.5 -left-2.5 bg-[#ff4a4a] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-[#0a0a0c]">99+</span></div> Communities\`;
+      }
+    }
+  });
+
+  // Render view
+  const mainContent = document.getElementById('main-content');
+  mainContent.innerHTML = views[viewName]();
+  
+  // Initialize specific logic
+  if (viewName === 'home') {
+    if (typeof fetchPosts === 'function') fetchPosts();
+  }
+  
+  // Re-init lucide icons for newly injected HTML
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+};

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohort PCCOE Clone</title>
+  
+  <!-- Add Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Urbanist:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Enable class-based dark mode
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter Tight"', 'sans-serif'],
+            display: ['"Urbanist"', 'sans-serif'],
+          }
+        }
+      }
+    }
+
+    // Set initial theme before page load to prevent flash
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative bg-white dark:bg-[#050505] text-black dark:text-white transition-colors duration-300 overflow-x-hidden m-0">
+
+  <!-- Ambient Background Glows using Tailwind -->
+  <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+    <div class="absolute top-[10%] left-[20%] w-[40vw] h-[40vw] bg-purple-200/50 dark:bg-purple-600/15 rounded-full blur-[80px] transition-colors duration-500"></div>
+    <div class="absolute bottom-0 right-[10%] w-[50vw] h-[50vw] bg-pink-200/40 dark:bg-pink-600/10 rounded-full blur-[100px] transition-colors duration-500"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="w-full px-8 py-5 flex justify-between items-center border-b border-gray-200 dark:border-[#1f1f22] transition-colors duration-300">
+    <div class="flex items-center gap-3">
+      <!-- Cohort Logo Mesh -->
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="14" stroke="#eab308" stroke-width="2" />
+        <path d="M18 4C23 4 27 10 27 18C27 26 23 32 18 32C13 32 9 26 9 18C9 10 13 4 18 4Z" stroke="#3b82f6" stroke-width="2" />
+        <path d="M4 18C4 13 10 9 18 9C26 9 32 13 32 18C32 23 26 27 18 27C10 27 4 23 4 18Z" stroke="#ef4444" stroke-width="2" />
+        <line x1="18" y1="4" x2="18" y2="32" stroke="#22c55e" stroke-width="2" />
+        <line x1="4" y1="18" x2="32" y2="18" stroke="#a855f7" stroke-width="2" />
+      </svg>
+      <span class="text-xl font-display font-bold tracking-wide text-black dark:text-white transition-colors duration-300">Cohort</span>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <!-- Theme Toggle Button -->
+      <button onclick="toggleTheme()" class="text-gray-400 hover:text-black dark:text-[#52525b] dark:hover:text-white transition-colors" aria-label="Toggle dark mode">
+        <!-- Sun Icon (shows in dark mode) -->
+        <svg id="sun-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon (shows in light mode) -->
+        <svg id="moon-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      
+      <!-- Google Sign In -->
+      <button class="flex items-center gap-2.5 bg-gray-100 hover:bg-gray-200 text-black dark:bg-[#18181b] dark:hover:bg-[#27272a] dark:text-white text-[13px] font-semibold px-4 py-2 rounded-xl transition-all duration-300 shadow-sm dark:shadow-none">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="16px" height="16px">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Sign in with Google
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1 w-full max-w-[1400px] mx-auto px-8 md:px-16 flex flex-col lg:flex-row items-center justify-between py-20 gap-16">
+    
+    <!-- Left Text Column -->
+    <div class="flex-1 flex flex-col items-start gap-6 w-full max-w-[560px]">
+      <h1 class="text-[4rem] lg:text-[5rem] font-display font-bold tracking-tight leading-[1.05] text-blue-700 dark:text-[#c7d2fe] transition-colors duration-300">
+        A Social<br />Platform for<br />PCCOE
+      </h1>
+      <p class="text-[17px] text-gray-600 dark:text-[#8a8f98] font-sans leading-[1.6] max-w-[480px] transition-colors duration-300">
+        Aggregate discussions, campus navigation, and encrypted messaging in real time. Monitor events and track opportunities—all without juggling multiple logins.
+      </p>
+      <div class="flex items-center gap-4 mt-2">
+        <button onclick="window.location.href='login.html'" class="bg-black text-white hover:bg-gray-800 dark:bg-[#f8f9fa] dark:text-black font-semibold text-[15px] px-6 py-3 rounded-xl dark:hover:bg-gray-200 transition-colors shadow-lg dark:shadow-none">
+          Get Started
+        </button>
+        <button class="bg-white text-black border border-gray-300 hover:bg-gray-50 dark:bg-[#121214] dark:text-white font-semibold text-[15px] px-6 py-3 rounded-xl dark:hover:bg-[#18181b] transition-colors dark:border-[#27272a] shadow-sm dark:shadow-none">
+          Explore platform
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Dashboard Card -->
+    <div class="flex-1 w-full max-w-[600px] relative">
+      <!-- Outer Card -->
+      <div class="bg-white/60 backdrop-blur-xl border border-gray-200 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] dark:bg-[#0a0a0c] dark:border-[#1f1f22] rounded-[1.5rem] p-6 dark:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] transition-colors duration-300">
+        
+        <!-- Mac Dots -->
+        <div class="flex gap-2 mb-4 px-2">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></div>
+          <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></div>
+        </div>
+
+        <!-- Inner Card -->
+        <div class="bg-white border border-gray-100 dark:bg-[#0f0f12] dark:border-[#1f1f22] rounded-xl p-8 pb-6 transition-colors duration-300 shadow-sm dark:shadow-none">
+          <p class="text-[11px] font-semibold tracking-wider text-gray-500 dark:text-[#71717a] uppercase mb-4 transition-colors duration-300">Total Project Views</p>
+          
+          <div class="flex items-center gap-4 mb-3">
+            <!-- Eye icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-gray-400 dark:text-[#52525b] transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <!-- Number -->
+            <h2 class="text-5xl font-display font-bold text-black dark:text-white tracking-tight transition-colors duration-300">11,586</h2>
+            <!-- Badge -->
+            <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 dark:bg-[#062c16] dark:text-[#22c55e] text-xs font-bold px-2 py-1 rounded-full ml-1 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+              +4.2%
+            </span>
+          </div>
+          
+          <p class="text-sm text-gray-500 dark:text-[#71717a] mb-12 transition-colors duration-300">Updating in realtime</p>
+
+          <!-- Bar Chart -->
+          <div class="flex items-end justify-between gap-2 h-16 mt-4">
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[40%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[25%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[45%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[70%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[30%] transition-colors duration-300"></div>
+            <div class="w-full bg-blue-500 dark:bg-blue-600 rounded-t-md h-[80%] transition-colors duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:shadow-none"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[45%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[60%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[40%] transition-colors duration-300"></div>
+            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[90%] transition-colors duration-300"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Theme Toggle Script -->
+  <script>
+    // Initialize icons
+    if (document.documentElement.classList.contains('dark')) {
+      document.getElementById('sun-icon').classList.remove('hidden');
+    } else {
+      document.getElementById('moon-icon').classList.remove('hidden');
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('dark')) {
+        // Switch to Light
+        html.classList.remove('dark');
+        localStorage.theme = 'light';
+        document.getElementById('sun-icon').classList.add('hidden');
+        document.getElementById('moon-icon').classList.remove('hidden');
+      } else {
+        // Switch to Dark
+        html.classList.add('dark');
+        localStorage.theme = 'dark';
+        document.getElementById('moon-icon').classList.add('hidden');
+        document.getElementById('sun-icon').classList.remove('hidden');
+      }
+    }
+  </script>
+
+</body>
+</html>
