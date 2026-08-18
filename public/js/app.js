@@ -432,7 +432,7 @@ window.switchView = function(viewName) {
     if (el.getAttribute('data-view') === 'communities' && !el.querySelector('.bg-\\[\\#ff4a4a\\]')) {
       const iconWrap = el.querySelector('div.relative') || el;
       if (iconWrap === el) {
-          el.innerHTML = \`<div class="relative"><i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i><span class="absolute -top-1.5 -left-2.5 bg-[#ff4a4a] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-[#0a0a0c]">99+</span></div> Communities\`;
+          el.innerHTML = `<div class="relative"><i data-lucide="users" class="w-6 h-6 stroke-[2.5]"></i><span class="absolute -top-1.5 -left-2.5 bg-[#ff4a4a] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border-2 border-[#0a0a0c]">99+</span></div> Communities`;
       }
     }
   });
