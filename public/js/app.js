@@ -368,50 +368,18 @@ const views = {
     </div>
   `,
   maps: () => `
-    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-hidden">
-      <div class="mb-6">
-        <h1 class="text-2xl font-bold font-display text-white">c/maps</h1>
-        <p class="text-gray-500 text-sm mt-1">Interactive internal campus map for PCCOE.</p>
-      </div>
-      <div class="flex-1 bg-[#F5F1E1] rounded-2xl border border-[#222] relative overflow-hidden flex items-center justify-center p-10 mb-6">
-        
-        <!-- Interactive Node Map Graphic -->
-        <div class="relative w-full max-w-lg aspect-square">
-          <!-- Lines -->
-          <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="50%" y1="50%" x2="20%" y2="70%" stroke="#a0a0a0" stroke-width="2" />
-            <line x1="50%" y1="50%" x2="40%" y2="30%" stroke="#a0a0a0" stroke-width="2" />
-            <line x1="50%" y1="50%" x2="70%" y2="40%" stroke="#a0a0a0" stroke-width="2" />
-            <line x1="50%" y1="50%" x2="50%" y2="80%" stroke="#a0a0a0" stroke-width="2" />
-            <line x1="40%" y1="30%" x2="30%" y2="20%" stroke="#a0a0a0" stroke-width="2" />
-          </svg>
-          
-          <!-- Nodes -->
-          <div class="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-green-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
-          
-          <div class="absolute top-[70%] left-[20%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-blue-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
-          
-          <div class="absolute top-[30%] left-[40%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-orange-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
-
-          <div class="absolute top-[40%] left-[70%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-blue-600 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
-
-          <div class="absolute top-[80%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-red-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
-
-          <div class="absolute top-[20%] left-[30%] -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-purple-500 rounded-lg shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform">
-            <div class="w-3 h-3 bg-white rounded-full"></div>
-          </div>
+    <div class="w-full h-full flex flex-col pt-8 px-8 overflow-hidden relative">
+      <div class="absolute top-8 left-8 z-[1000] bg-white/90 backdrop-blur p-4 rounded-2xl shadow-xl border border-gray-100 w-[300px]">
+        <h1 class="text-2xl font-bold font-display text-gray-900 flex items-center gap-2">
+          <i data-lucide="map-pin" class="text-blue-500 w-6 h-6"></i> Spidey Map
+        </h1>
+        <p class="text-gray-500 text-sm mt-1 mb-3">See what's happening at PCCOE</p>
+        <div class="flex gap-2">
+          <input type="text" placeholder="Search friends..." class="w-full bg-gray-100 text-sm px-3 py-2 rounded-xl outline-none" />
         </div>
-        
+      </div>
+      <div class="flex-1 w-full h-full rounded-2xl overflow-hidden shadow-2xl relative border-4 border-white">
+        <div id="spidey-map" class="w-full h-full bg-gray-200"></div>
       </div>
     </div>
   `
@@ -449,5 +417,70 @@ window.switchView = function(viewName) {
   // Re-init lucide icons for newly injected HTML
   if (window.lucide) {
     lucide.createIcons();
+  }
+
+  // Initialize map if navigating to maps view
+  if (viewName === 'maps') {
+    setTimeout(() => {
+      // Destroy existing map if any
+      if (window.spideyMap) {
+        window.spideyMap.remove();
+      }
+      
+      // PCCOE Coordinates
+      const pccoeCoords = [18.6517, 73.7615];
+      
+      // Initialize Map
+      window.spideyMap = L.map('spidey-map', {
+        zoomControl: false,
+        attributionControl: false
+      }).setView(pccoeCoords, 16);
+      
+      // Use a colorful, clean basemap similar to Snapchat
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 20
+      }).addTo(window.spideyMap);
+      
+      // Add Spidey Avatar Marker
+      const spideyIcon = L.icon({
+        iconUrl: 'https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png',
+        iconSize: [70, 70],
+        iconAnchor: [35, 70],
+        popupAnchor: [0, -70]
+      });
+      
+      const avatarMarker = L.marker(pccoeCoords, {icon: spideyIcon}).addTo(window.spideyMap);
+      
+      // Custom Popup styling for Snapchat vibe
+      const popupContent = `
+        <div class="text-center font-display">
+          <h3 class="font-bold text-lg mb-1">PCCOE, Pune</h3>
+          <p class="text-sm text-gray-500 mb-2">Pimpri Chinchwad College of Engineering</p>
+          <div class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-1 rounded-full inline-block">Spidey404 HQ 🕸️</div>
+        </div>
+      `;
+      avatarMarker.bindPopup(popupContent, {
+        closeButton: false,
+        className: 'snapchat-popup'
+      }).openPopup();
+      
+      // Add some random user avatars around campus to simulate a social map
+      const avatars = [
+        { coords: [18.6525, 73.7620], color: 'bg-purple-500', name: 'Tejaswini' },
+        { coords: [18.6510, 73.7605], color: 'bg-teal-500', name: 'Aboli' },
+        { coords: [18.6520, 73.7600], color: 'bg-orange-500', name: 'Gaurav' }
+      ];
+      
+      avatars.forEach(user => {
+        const icon = L.divIcon({
+          html: `<div class="w-10 h-10 rounded-full ${user.color} flex items-center justify-center font-bold text-white shadow-[0_4px_10px_rgba(0,0,0,0.3)] border-2 border-white">${user.name[0]}</div>`,
+          className: '',
+          iconSize: [40, 40],
+          iconAnchor: [20, 20]
+        });
+        L.marker(user.coords, {icon: icon}).addTo(window.spideyMap);
+      });
+
+    }, 100);
   }
 };
