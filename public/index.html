@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cohort PCCOE Clone</title>
+  <title>Spidey404 Clone</title>
   
   <!-- Add Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,7 +45,7 @@
   <!-- Navbar -->
   <header class="w-full px-8 py-5 flex justify-between items-center border-b border-gray-200 dark:border-[#1f1f22] transition-colors duration-300">
     <div class="flex items-center gap-3">
-      <!-- Cohort Logo Mesh -->
+      <!-- Spidey404 Logo Mesh -->
       <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="18" cy="18" r="14" stroke="#eab308" stroke-width="2" />
         <path d="M18 4C23 4 27 10 27 18C27 26 23 32 18 32C13 32 9 26 9 18C9 10 13 4 18 4Z" stroke="#3b82f6" stroke-width="2" />
@@ -53,7 +53,7 @@
         <line x1="18" y1="4" x2="18" y2="32" stroke="#22c55e" stroke-width="2" />
         <line x1="4" y1="18" x2="32" y2="18" stroke="#a855f7" stroke-width="2" />
       </svg>
-      <span class="text-xl font-display font-bold tracking-wide text-black dark:text-white transition-colors duration-300">Cohort</span>
+      <span class="text-xl font-display font-bold tracking-wide text-black dark:text-white transition-colors duration-300">Spidey404</span>
     </div>
     
     <div class="flex items-center gap-6">
@@ -134,7 +134,7 @@
               <circle cx="12" cy="12" r="3"></circle>
             </svg>
             <!-- Number -->
-            <h2 class="text-5xl font-display font-bold text-black dark:text-white tracking-tight transition-colors duration-300">11,586</h2>
+            <h2 id="hero-counter" class="text-5xl font-display font-bold text-black dark:text-white tracking-tight transition-colors duration-300">0</h2>
             <!-- Badge -->
             <span class="inline-flex items-center gap-1 bg-green-100 text-green-700 dark:bg-[#062c16] dark:text-[#22c55e] text-xs font-bold px-2 py-1 rounded-full ml-1 transition-colors duration-300">
               <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
@@ -146,16 +146,16 @@
 
           <!-- Bar Chart -->
           <div class="flex items-end justify-between gap-2 h-16 mt-4">
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[40%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[25%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[45%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[70%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[30%] transition-colors duration-300"></div>
-            <div class="w-full bg-blue-500 dark:bg-blue-600 rounded-t-md h-[80%] transition-colors duration-300 shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:shadow-none"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[45%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[60%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[40%] transition-colors duration-300"></div>
-            <div class="w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md h-[90%] transition-colors duration-300"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="40"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="25"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="45"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="70"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="30"></div>
+            <div class="bar-animate w-full bg-blue-500 dark:bg-blue-600 rounded-t-md transition-all duration-700 ease-out shadow-[0_0_15px_rgba(59,130,246,0.3)] dark:shadow-none" style="height:0%" data-target="80"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="45"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="60"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="40"></div>
+            <div class="bar-animate w-full bg-gray-200 dark:bg-[#181d29] rounded-t-md transition-all duration-700 ease-out" style="height:0%" data-target="90"></div>
           </div>
         </div>
 
@@ -188,6 +188,46 @@
         document.getElementById('sun-icon').classList.remove('hidden');
       }
     }
+
+    // Count-up animation: 0 → 11,457
+    function animateCounter(el, target, duration) {
+      const start = 0;
+      const startTime = performance.now();
+
+      function easeOutExpo(t) {
+        return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      }
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easedProgress = easeOutExpo(progress);
+        const current = Math.floor(start + (target - start) * easedProgress);
+        el.textContent = current.toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Animate bar chart bars growing
+    function animateBars() {
+      document.querySelectorAll('.bar-animate').forEach((bar, i) => {
+        setTimeout(() => {
+          bar.style.height = bar.dataset.target + '%';
+        }, 200 + i * 80);
+      });
+    }
+
+    // Fire animations on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const counter = document.getElementById('hero-counter');
+      if (counter) {
+        animateCounter(counter, 11457, 2000);
+      }
+      animateBars();
+    });
   </script>
 
 </body>

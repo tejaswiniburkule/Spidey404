@@ -1,4 +1,73 @@
 const views = {
+  profile: () => `
+    <div class="w-full max-w-[800px] mx-auto h-full flex flex-col pt-8 overflow-y-auto no-scrollbar">
+      <!-- Banner -->
+      <div class="w-full h-48 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 rounded-t-3xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <img src="https://i.pinimg.com/originals/a0/04/ea/a004eaa1f0744e8bc05973b1842e2b34.png" class="absolute -right-4 -top-8 h-48 opacity-80 pointer-events-none drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
+      </div>
+      
+      <!-- Profile Info -->
+      <div class="bg-[#111111] border border-[#1f1f22] border-t-0 rounded-b-3xl p-8 relative mb-8">
+        <div class="absolute -top-16 left-8 p-1.5 bg-[#111111] rounded-full">
+          <div class="w-28 h-28 rounded-full bg-purple-500 border-4 border-[#111111] flex items-center justify-center font-bold text-white text-4xl shadow-xl overflow-hidden relative">
+            T
+            <img src="https://freepngimg.com/thumb/spiderman/35472-1-spiderman-transparent-background-thumb.png" class="absolute bottom-0 right-0 w-16 opacity-70" />
+          </div>
+        </div>
+        
+        <div class="flex justify-end gap-3 mb-4">
+          <button class="bg-[#194047] hover:bg-[#205159] text-teal-300 px-5 py-2 rounded-xl text-sm font-semibold transition-colors border border-teal-500/30 shadow-[0_0_15px_rgba(45,212,191,0.2)]">Edit Profile</button>
+          <button class="bg-[#1a1a1c] hover:bg-[#262626] text-white px-4 py-2 rounded-xl text-sm font-semibold transition-colors border border-gray-700"><i data-lucide="share" class="w-4 h-4"></i></button>
+        </div>
+        
+        <div class="mt-2">
+          <h1 class="text-3xl font-display font-bold text-white flex items-center gap-2">
+            Tejaswini Burkule
+            <i data-lucide="badge-check" class="w-6 h-6 text-blue-500 fill-blue-500/20"></i>
+          </h1>
+          <p class="text-gray-400 font-medium">@tejaswiniburkule</p>
+        </div>
+        
+        <p class="text-gray-300 mt-5 leading-relaxed max-w-2xl">
+          Web Developer | UI/UX Enthusiast | Building Spidey404 🕷️<br>
+          Passionate about creating interactive and beautiful user experiences.
+        </p>
+        
+        <div class="flex items-center gap-6 mt-6 pt-6 border-t border-[#1f1f22]">
+          <div class="flex flex-col">
+            <span class="text-xl font-bold text-white">42</span>
+            <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Posts</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-bold text-white">11.4k</span>
+            <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Followers</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-bold text-white">284</span>
+            <span class="text-xs text-gray-500 font-semibold uppercase tracking-wider">Following</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tabs & Content -->
+      <div class="flex items-center gap-8 border-b border-[#1f1f22] mb-6">
+        <button class="text-white border-b-2 border-blue-500 pb-3 text-sm font-semibold">Posts</button>
+        <button class="text-gray-500 hover:text-gray-300 pb-3 text-sm font-semibold transition-colors">Replies</button>
+        <button class="text-gray-500 hover:text-gray-300 pb-3 text-sm font-semibold transition-colors">Media</button>
+        <button class="text-gray-500 hover:text-gray-300 pb-3 text-sm font-semibold transition-colors">Likes</button>
+      </div>
+      
+      <div class="bg-[#111111] rounded-2xl p-8 border border-[#1f1f22] flex flex-col items-center justify-center text-center py-20 mb-10">
+        <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mb-4">
+          <i data-lucide="file-text" class="w-8 h-8 text-gray-500"></i>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">No posts yet</h3>
+        <p class="text-gray-400 text-sm max-w-sm">When you post something on Spidey404, it will show up here.</p>
+        <button onclick="switchView('home')" class="mt-6 bg-[#2a7b88] text-white px-5 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-[#3498a5]">Write a Post</button>
+      </div>
+    </div>
+  `,
   home: () => `
     <div class="w-full max-w-[700px] mx-auto h-full flex flex-col pt-8">
       <div class="px-4 mb-6 flex items-center gap-3 relative">
